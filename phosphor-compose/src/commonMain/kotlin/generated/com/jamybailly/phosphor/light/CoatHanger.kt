@@ -1,0 +1,14 @@
+// Generated from @phosphor-icons/core 2.1.1 (MIT, (c) Phosphor Icons). Do not edit.
+package com.jamybailly.phosphor.light
+
+import androidx.compose.ui.graphics.vector.ImageVector
+import com.jamybailly.phosphor.PhosphorIcons
+import com.jamybailly.phosphor.phosphorIcon
+
+public val PhosphorIcons.Light.CoatHanger: ImageVector
+    get() = cache ?: phosphorIcon(
+        "Light.CoatHanger",
+        "M240.37,172.8,138,96l25.59-19.2A6,6,0,0,0,166,72a38,38,0,1,0-76,0,6,6,0,0,0,12,0,26,26,0,0,1,51.82-2.88l-29.32,22-.21.16L15.63,172.8A14,14,0,0,0,24,198H232a14,14,0,0,0,8.39-25.2Zm-6.5,11.83A1.85,1.85,0,0,1,232,186H24a2,2,0,0,1-1.19-3.6L128,103.5l105.17,78.9A1.85,1.85,0,0,1,233.87,184.63Z" to 1.0f,
+    ).also { cache = it }
+
+private var cache: ImageVector? = null

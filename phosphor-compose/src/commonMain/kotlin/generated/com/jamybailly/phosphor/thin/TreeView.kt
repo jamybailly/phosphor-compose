@@ -1,0 +1,14 @@
+// Generated from @phosphor-icons/core 2.1.1 (MIT, (c) Phosphor Icons). Do not edit.
+package com.jamybailly.phosphor.thin
+
+import androidx.compose.ui.graphics.vector.ImageVector
+import com.jamybailly.phosphor.PhosphorIcons
+import com.jamybailly.phosphor.phosphorIcon
+
+public val PhosphorIcons.Thin.TreeView: ImageVector
+    get() = cache ?: phosphorIcon(
+        "Thin.TreeView",
+        "M176,148h32a12,12,0,0,0,12-12V104a12,12,0,0,0-12-12H176a12,12,0,0,0-12,12v12H84V76H96a12,12,0,0,0,12-12V32A12,12,0,0,0,96,20H64A12,12,0,0,0,52,32V64A12,12,0,0,0,64,76H76V192a20,20,0,0,0,20,20h68v12a12,12,0,0,0,12,12h32a12,12,0,0,0,12-12V192a12,12,0,0,0-12-12H176a12,12,0,0,0-12,12v12H96a12,12,0,0,1-12-12V124h80v12A12,12,0,0,0,176,148ZM60,64V32a4,4,0,0,1,4-4H96a4,4,0,0,1,4,4V64a4,4,0,0,1-4,4H64A4,4,0,0,1,60,64ZM172,192a4,4,0,0,1,4-4h32a4,4,0,0,1,4,4v32a4,4,0,0,1-4,4H176a4,4,0,0,1-4-4Zm0-88a4,4,0,0,1,4-4h32a4,4,0,0,1,4,4v32a4,4,0,0,1-4,4H176a4,4,0,0,1-4-4Z" to 1.0f,
+    ).also { cache = it }
+
+private var cache: ImageVector? = null

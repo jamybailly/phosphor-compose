@@ -1,0 +1,14 @@
+// Generated from @phosphor-icons/core 2.1.1 (MIT, (c) Phosphor Icons). Do not edit.
+package com.jamybailly.phosphor.thin
+
+import androidx.compose.ui.graphics.vector.ImageVector
+import com.jamybailly.phosphor.PhosphorIcons
+import com.jamybailly.phosphor.phosphorIcon
+
+public val PhosphorIcons.Thin.SpinnerGap: ImageVector
+    get() = cache ?: phosphorIcon(
+        "Thin.SpinnerGap",
+        "M132,32V64a4,4,0,0,1-8,0V32a4,4,0,0,1,8,0Zm92,92H192a4,4,0,0,0,0,8h32a4,4,0,0,0,0-8Zm-47.92,46.43a4,4,0,1,0-5.65,5.65l22.62,22.63a4,4,0,0,0,5.66-5.66ZM128,188a4,4,0,0,0-4,4v32a4,4,0,0,0,8,0V192A4,4,0,0,0,128,188ZM79.92,170.43,57.29,193.05A4,4,0,0,0,63,198.71l22.62-22.63a4,4,0,1,0-5.65-5.65ZM68,128a4,4,0,0,0-4-4H32a4,4,0,0,0,0,8H64A4,4,0,0,0,68,128ZM63,57.29A4,4,0,0,0,57.29,63L79.92,85.57a4,4,0,1,0,5.65-5.65Z" to 1.0f,
+    ).also { cache = it }
+
+private var cache: ImageVector? = null

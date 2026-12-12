@@ -1,0 +1,14 @@
+// Generated from @phosphor-icons/core 2.1.1 (MIT, (c) Phosphor Icons). Do not edit.
+package com.jamybailly.phosphor.fill
+
+import androidx.compose.ui.graphics.vector.ImageVector
+import com.jamybailly.phosphor.PhosphorIcons
+import com.jamybailly.phosphor.phosphorIcon
+
+public val PhosphorIcons.Fill.CableCar: ImageVector
+    get() = cache ?: phosphorIcon(
+        "Fill.CableCar",
+        "M247.87,30.59a8,8,0,0,0-9.28-6.46l-224,40A8,8,0,0,0,16,80a8.6,8.6,0,0,0,1.42-.12L120,61.56V96H64a32,32,0,0,0-32,32v64a32,32,0,0,0,32,32H192a32,32,0,0,0,32-32V128a32,32,0,0,0-32-32H136V58.7L241.4,39.88A8,8,0,0,0,247.87,30.59ZM104,160V112h48v48ZM64,112H88v48H48V128A16,16,0,0,1,64,112Zm144,16v32H168V112h24A16,16,0,0,1,208,128Z" to 1.0f,
+    ).also { cache = it }
+
+private var cache: ImageVector? = null

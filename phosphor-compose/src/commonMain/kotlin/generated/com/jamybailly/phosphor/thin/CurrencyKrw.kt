@@ -1,0 +1,14 @@
+// Generated from @phosphor-icons/core 2.1.1 (MIT, (c) Phosphor Icons). Do not edit.
+package com.jamybailly.phosphor.thin
+
+import androidx.compose.ui.graphics.vector.ImageVector
+import com.jamybailly.phosphor.PhosphorIcons
+import com.jamybailly.phosphor.phosphorIcon
+
+public val PhosphorIcons.Thin.CurrencyKrw: ImageVector
+    get() = cache ?: phosphorIcon(
+        "Thin.CurrencyKrw",
+        "M240,132H211.94l23.77-58.49a4,4,0,1,0-7.42-3l-25,61.51H156.69l-25-61.51a4,4,0,0,0-7.42,0L99.31,132H52.69l-25-61.51a4,4,0,0,0-7.42,3L44.06,132H16a4,4,0,0,0,0,8H47.31l25,61.51a4,4,0,0,0,7.42,0l25-61.51h46.62l25,61.51a4,4,0,0,0,7.42,0l25-61.51H240a4,4,0,0,0,0-8ZM76,189.37,55.94,140H96.06ZM107.94,132,128,82.63,148.06,132ZM180,189.37,159.94,140h40.12Z" to 1.0f,
+    ).also { cache = it }
+
+private var cache: ImageVector? = null

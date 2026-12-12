@@ -1,0 +1,3 @@
+#!/bin/sh
+# Checks the commit message (Conventional Commits, no AI attribution). Same script as the CI `commits` job.
+exec "$(git rev-parse --show-toplevel)/scripts/check-commit-msg.sh" "$1"

@@ -1,0 +1,32 @@
+# Secrets — never commit
+*.env
+.env*
+!*.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.mobileprovision
+secrets/
+
+
+# Gradle / Kotlin
+.gradle/
+build/
+.kotlin/
+local.properties
+*.hprof
+
+# Xcode
+xcuserdata/
+DerivedData/
+
+# IDE / OS
+.idea/
+*.iml
+.DS_Store
+
+# Claude Code local settings (machine-specific)
+.claude/settings.local.json
