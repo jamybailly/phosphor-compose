@@ -64,7 +64,7 @@ icon to copy the code that uses it, such as `PhosphorIcons.Regular.Star`; your I
 
 MIT, see [LICENSE](LICENSE). It covers both this code and the Phosphor icon designs.
 
-The logo above and the showcase app icon are the `phosphor-logo` icon of the set (© Phosphor Icons, MIT).
+The logo above and the showcase app icons are the `phosphor-logo` icon of the set (© Phosphor Icons, MIT).
 
 The Xcode project in `showcase/ios` is adapted from the Compose Multiplatform iOS template by JetBrains, under the
 [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0). It is not part of the published library.
