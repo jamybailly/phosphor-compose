@@ -10,6 +10,7 @@
         android:pivotY="128"
         android:scaleX="0.44"
         android:scaleY="0.44"
+        android:translateX="-7"
         android:translateY="-5">
         <path
             android:fillColor="#FFFFFF"
