@@ -28,8 +28,6 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.lightColorScheme
 import androidx.compose.material3.rememberSliderState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -57,7 +55,7 @@ fun ShowcaseApp(modifier: Modifier = Modifier) {
     // null follows the system until the user picks a theme.
     var darkChoice by rememberSaveable { mutableStateOf<Boolean?>(null) }
     val dark = darkChoice ?: isSystemInDarkTheme()
-    MaterialTheme(colorScheme = if (dark) darkColorScheme() else lightColorScheme()) {
+    MaterialTheme(colorScheme = if (dark) DarkColors else LightColors) {
         Surface(modifier.fillMaxSize()) {
             val clipboard = LocalClipboard.current
             val scope = rememberCoroutineScope()
