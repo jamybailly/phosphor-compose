@@ -1,0 +1,60 @@
+# Checks every pull request: commit messages (Conventional Commits, no AI attribution: ADR 0006), secrets, forbidden files.
+name: commits
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  hygiene:
+    runs-on: [self-hosted, Linux, X64, hyperv]
+    # Never run code from a fork on a self-hosted runner.
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Commit messages
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          status=0
+          for c in $(git rev-list "$BASE..$HEAD"); do
+            git log -1 --format=%B "$c" > "$RUNNER_TEMP/msg"
+            if ! scripts/check-commit-msg.sh "$RUNNER_TEMP/msg"; then
+              echo "::error::commit $c: $(head -1 "$RUNNER_TEMP/msg")"
+              status=1
+            fi
+          done
+          exit $status
+      - name: Pull request title and body
+        # `main` is squash-merged with the PR title as subject and the body as message: check them like a commit.
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+          BODY: ${{ github.event.pull_request.body }}
+        run: |
+          printf '%s\n\n%s\n' "$TITLE" "$BODY" > "$RUNNER_TEMP/pr-msg"
+          scripts/check-commit-msg.sh "$RUNNER_TEMP/pr-msg"
+      - name: gitleaks (full history)
+        run: gitleaks git --redact --no-banner .
+      - name: No secret-bearing files tracked
+        run: |
+          # Keep in sync with .gitignore. core.quotepath=off: non-ASCII paths would come quoted and dodge the `$` anchor.
+          bad=$(git -c core.quotepath=off ls-files | grep -E '(^|/)(\.env[^/]*|[^/]*\.env|[^/]*\.tfstate(\.[^/]*)?|[^/]*\.tfvars(\.json)?|[^/]*\.tfplan|[^/]*\.(pem|key|p12|pfx|jks|keystore|mobileprovision)|google-services\.json|GoogleService-Info\.plist)$' | grep -vE '\.(env|tfvars)\.example$' || true)
+          if [ -n "$bad" ]; then
+            echo "::error::Secret-bearing files are tracked:"
+            echo "$bad"
+            exit 1
+          fi
+      - name: Clean workspace
+        if: always()
+        run: git clean -ffdxq
