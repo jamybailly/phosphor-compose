@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- Desktop app icon (macOS grid): 856 px rounded square (a little over the 824 px grid: a dark shape reads smaller) on a transparent 1024 canvas, phosphor-logo (Phosphor Icons, MIT).
+       Rendered to app-icon-desktop.png, then app-icon.icns, app-icon.ico and the window icon. -->
+  <rect x="84" y="84" width="856" height="856" rx="192" fill="#16161A"/>
+  <g transform="translate(152 162) scale(2.5)" fill="#FFFFFF"><path d="M152,32H72a8,8,0,0,0-8,8V168a80.09,80.09,0,0,0,80,80,8,8,0,0,0,8-8V176a72,72,0,0,0,0-144ZM80,70.54,130.32,160H80Zm56,66.92L85.68,48H136ZM80.51,176H136v55.5A64.14,64.14,0,0,1,80.51,176ZM152,160V48a56,56,0,0,1,0,112Z"/></g>
+</svg>

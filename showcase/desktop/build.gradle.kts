@@ -19,7 +19,7 @@ compose.desktop {
             packageName = "Phosphor"
             macOS { iconFile.set(rootProject.file("showcase/branding/app-icon.icns")) }
             windows { iconFile.set(rootProject.file("showcase/branding/app-icon.ico")) }
-            linux { iconFile.set(rootProject.file("showcase/branding/app-icon.png")) }
+            linux { iconFile.set(rootProject.file("showcase/branding/app-icon-desktop.png")) }
         }
     }
 }
