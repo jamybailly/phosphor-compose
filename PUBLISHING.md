@@ -20,17 +20,19 @@ Account › Generate User Token. Keep the username and password for step 4; they
 
 ### 3. Signing key
 
-A key used only to sign releases:
+One key signs everything published under this name on Maven Central, in any repository. Create it once:
 
 ```sh
-gpg --quick-generate-key "Jamy Bailly (phosphor-compose releases) <jamy.bailly.dev@gmail.com>" rsa4096 sign 3y
-gpg --list-secret-keys --keyid-format long "phosphor-compose releases"   # note the key id after rsa4096/
-gpg --keyserver keyserver.ubuntu.com --send-keys <KEY_ID>
-gpg --keyserver keys.openpgp.org --send-keys <KEY_ID>
+gpg --quick-generate-key "Jamy Bailly (Maven Central signing) <jamy.bailly.dev@gmail.com>" rsa4096 sign 3y
+KEY=$(gpg --list-secret-keys --with-colons "Maven Central signing" | awk -F: '/^fpr/ {print $10; exit}')
+echo "$KEY"
+gpg --keyserver keyserver.ubuntu.com --send-keys "$KEY"
+gpg --keyserver keys.openpgp.org --send-keys "$KEY"
 ```
 
 Central checks the signatures against these public key servers. keys.openpgp.org also e-mails a link to publish the
-address; the key works without it.
+address; the key works without it. GnuPG stores a revocation certificate in `~/.gnupg/openpgp-revocs.d/`: keep a copy
+with the key backup (password manager), off this machine.
 
 ### 4. GitHub environment and secrets
 
@@ -43,11 +45,13 @@ gh api -X POST repos/jamybailly/phosphor-compose/environments/maven-central/depl
   -f name='v*' -f type=tag
 gh secret set MAVEN_CENTRAL_USERNAME --env maven-central --repo jamybailly/phosphor-compose
 gh secret set MAVEN_CENTRAL_PASSWORD --env maven-central --repo jamybailly/phosphor-compose
-gpg --armor --export-secret-keys <KEY_ID> | gh secret set SIGNING_KEY --env maven-central --repo jamybailly/phosphor-compose
+gpg --armor --export-secret-keys "$KEY" | gh secret set SIGNING_KEY --env maven-central --repo jamybailly/phosphor-compose
 gh secret set SIGNING_KEY_PASSWORD --env maven-central --repo jamybailly/phosphor-compose
 ```
 
-Each `gh secret set` without a pipe asks for the value; nothing is written to the shell history or to a file.
+Each `gh secret set` without a pipe asks for the value; nothing is written to the shell history or to a file. `KEY` comes
+from step 3; in a new shell, set it again with the `KEY=$(...)` line. Another repository published to Maven Central gets
+the same four secrets in its own environment.
 
 ### 5. Make the repository public
 
