@@ -37,8 +37,11 @@ jobs:
           node-version: '26'
       - name: Reset Gradle home config
         run: rm -rf "$GRADLE_USER_HOME/init.d" "$GRADLE_USER_HOME/gradle.properties"
+      - name: Runner memory
+        run: free -h
       - name: Build and check
-        run: ./gradlew build --console=plain --no-daemon
+        # Two workers: compiling 9,000 generated files in parallel ran the shared VM out of memory.
+        run: ./gradlew build --console=plain --no-daemon --max-workers=2
       - name: Clean workspace
         if: always()
         run: git clean -ffdxq
