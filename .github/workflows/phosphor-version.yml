@@ -1,0 +1,28 @@
+# Weekly check for a new Phosphor release on npm. Opens an issue; the update itself is reviewed by hand
+# (scripts/update-icons.sh, new checksum, regenerated code) because the tarball is untrusted input.
+name: phosphor-version
+
+on:
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: [self-hosted, Linux, X64, hyperv]
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Compare with the pinned version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: scripts/check-phosphor-version.sh
+      - name: Clean workspace
+        if: always()
+        run: git clean -ffdxq
