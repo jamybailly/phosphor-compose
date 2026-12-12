@@ -13,7 +13,15 @@ dependencies {
 }
 
 compose.desktop {
-    application { mainClass = "com.jamybailly.phosphor.showcase.MainKt" }
+    application {
+        mainClass = "com.jamybailly.phosphor.showcase.MainKt"
+        nativeDistributions {
+            packageName = "Phosphor"
+            macOS { iconFile.set(rootProject.file("showcase/branding/app-icon.icns")) }
+            windows { iconFile.set(rootProject.file("showcase/branding/app-icon.ico")) }
+            linux { iconFile.set(rootProject.file("showcase/branding/app-icon.png")) }
+        }
+    }
 }
 
 dependencies { testImplementation(kotlin("test")) }

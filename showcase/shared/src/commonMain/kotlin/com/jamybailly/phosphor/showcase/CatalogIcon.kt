@@ -10,3 +10,9 @@ class CatalogIcon(
     val name: String,
     val image: (Weight) -> ImageVector,
 )
+
+/** Code to paste in a project to use [icon] in [weight], such as `PhosphorIcons.Regular.Star`. */
+fun usageCode(
+    icon: CatalogIcon,
+    weight: Weight,
+): String = "PhosphorIcons.${weight.name}.${icon.name}"

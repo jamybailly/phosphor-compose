@@ -1,4 +1,12 @@
-# phosphor-compose
+<p align="center">
+  <img src="docs/logo.png" width="96" height="96" alt="Phosphor logo">
+</p>
+
+<h1 align="center">phosphor-compose</h1>
+
+<p align="center">
+  1,512 Phosphor icons in six weights for Compose Multiplatform: Android, iOS, desktop and web.
+</p>
 
 Unofficial [Phosphor Icons](https://phosphoricons.com) for Compose Multiplatform: every icon of
 [`@phosphor-icons/core`](https://github.com/phosphor-icons/core) in its six weights (thin, light, regular, bold, fill,
@@ -28,6 +36,17 @@ includeBuild("../phosphor-compose")
 implementation("com.jamybailly:phosphor-compose")
 ```
 
+## Showcase
+
+The showcase app browses every icon: search by name, pick a weight and a size, switch between light and dark. Click an
+icon to copy the code that uses it, such as `PhosphorIcons.Regular.Star`; your IDE then adds the two imports.
+
+<p align="center"><img src="docs/showcase.png" width="720" alt="The showcase on desktop"></p>
+
+- Desktop: `./gradlew :showcase:desktop:run`
+- Android: `./gradlew :showcase:android:installDebug`
+- iOS: open `showcase/ios/iosApp.xcodeproj` in Xcode and run on a simulator
+
 ## Versions
 
 | Library | Phosphor | Kotlin | Compose Multiplatform |
@@ -44,6 +63,8 @@ implementation("com.jamybailly:phosphor-compose")
 ## Licence
 
 MIT, see [LICENSE](LICENSE). It covers both this code and the Phosphor icon designs.
+
+The logo above and the showcase app icon are the `phosphor-logo` icon of the set (© Phosphor Icons, MIT).
 
 The Xcode project in `showcase/ios` is adapted from the Compose Multiplatform iOS template by JetBrains, under the
 [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0). It is not part of the published library.
