@@ -4,6 +4,8 @@ plugins {
     alias(libs.plugins.kotlin.multiplatform)
     alias(libs.plugins.android.kmp.library)
     alias(libs.plugins.compose.compiler)
+    // Unpacks Skiko's wasm runtime for the browser tests; adds no dependency to the published library.
+    alias(libs.plugins.compose)
     alias(libs.plugins.maven.publish)
 }
 
@@ -15,9 +17,11 @@ kotlin {
     iosSimulatorArm64()
     @OptIn(ExperimentalWasmDsl::class)
     wasmJs {
-        // Compose UI needs Skiko in a browser to load; the icon tests run on JVM, Android and iOS. Wasm is compiled and
-        // published, not tested. shortcut: no wasm test run; add a headless-browser test task if a wasm-only bug appears.
-        browser { testTask { enabled = false } }
+        // Compose UI needs Skiko, which only loads in a browser: the tests run in headless Chrome (CHROME_BIN or the
+        // installed Chrome), through Karma.
+        browser { testTask { useKarma { useChromeHeadless() } } }
+        // Required by the Compose plugin to bundle the browser tests with Skiko (CMP-4906); the klib is published as before.
+        binaries.executable()
     }
     android {
         namespace = "com.jamybailly.phosphor"
@@ -68,3 +72,13 @@ mavenPublishing {
         }
     }
 }
+
+// The library ships a klib; the wasm executable only exists for the browser tests. Skip the production web bundle,
+// which would need Binaryen on the machine.
+tasks
+    .named {
+        it == "wasmJsBrowserDistribution" ||
+            it == "wasmJsBrowserProductionWebpack" ||
+            it == "wasmJsProductionExecutableCompileSync" ||
+            it.startsWith("compileProductionExecutableKotlinWasmJs")
+    }.configureEach { enabled = false }

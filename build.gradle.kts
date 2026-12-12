@@ -9,10 +9,13 @@ plugins {
     alias(libs.plugins.ktlint) apply false
 }
 
-// wasmJs builds and tests use the machine's Node.js, never a Node downloaded during the build.
+// wasmJs builds and tests use the machine's Node.js, never a Node downloaded during the build; same for Binaryen.
 allprojects {
     plugins.withType<org.jetbrains.kotlin.gradle.targets.wasm.nodejs.WasmNodeJsPlugin> {
         the<org.jetbrains.kotlin.gradle.targets.wasm.nodejs.WasmNodeJsEnvSpec>().download = false
+    }
+    plugins.withType<org.jetbrains.kotlin.gradle.targets.wasm.binaryen.BinaryenPlugin> {
+        the<org.jetbrains.kotlin.gradle.targets.wasm.binaryen.BinaryenEnvSpec>().download = false
     }
 }
 
