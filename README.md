@@ -38,9 +38,12 @@ implementation("com.jamybailly:phosphor-compose")
 
 - `phosphor-compose/`: the published library. `src/commonMain/kotlin/generated/` is generated: never edit it by hand.
 - `generator/`: turns the Phosphor SVGs into Kotlin. Update with `scripts/update-icons.sh <phosphor-version>`.
-- `showcase/`: desktop and Android app to browse the icons. Not published.
+- `showcase/`: desktop, Android and iOS app to browse the icons (`shared` Compose UI, `ios` Xcode host). Not published.
 - [PUBLISHING.md](PUBLISHING.md): how a release reaches Maven Central.
 
 ## Licence
 
 MIT, see [LICENSE](LICENSE). It covers both this code and the Phosphor icon designs.
+
+The Xcode project in `showcase/ios` is adapted from the Compose Multiplatform iOS template by JetBrains, under the
+[Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0). It is not part of the published library.

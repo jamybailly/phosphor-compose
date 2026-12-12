@@ -12,6 +12,8 @@ Used by DashyCurve (`jamybailly/DashyCurve`); private until its first Maven Cent
 - Regenerate the icons: `scripts/update-icons.sh <phosphor-version>` (downloads the npm package, checks its SHA-256,
   runs `:generator`). Commit the generated code with the new version in `gradle.properties` and `scripts/phosphor.sha256`.
 - Desktop showcase: `./gradlew :showcase:desktop:run`. Android showcase: `./gradlew :showcase:android:installDebug`.
+  iOS showcase: open `showcase/ios/iosApp.xcodeproj` in Xcode and run on a simulator (the build phase runs Gradle; a device
+  needs `TEAM_ID` in `showcase/ios/Configuration/Config.xcconfig`).
 - Local publication test: `./gradlew :phosphor-compose:publishToMavenLocal`.
 
 ## Rules

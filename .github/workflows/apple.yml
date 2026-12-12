@@ -1,0 +1,52 @@
+# Apple targets on the shared Mac mini: library tests on the iOS simulator and the iOS showcase app build.
+name: apple
+
+on:
+  pull_request:
+    paths:
+      - 'phosphor-compose/**'
+      - 'showcase/shared/**'
+      - 'showcase/ios/**'
+      - 'gradle/**'
+      - '*.gradle.kts'
+      - 'gradle.properties'
+      - '.github/workflows/apple.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  GRADLE_USER_HOME: ${{ github.workspace }}/../.gradle-home
+
+jobs:
+  ios:
+    runs-on: [self-hosted, macOS, ARM64, macmini]
+    # Never run code from a fork on a self-hosted runner.
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Reset Gradle home config
+        run: rm -rf "$GRADLE_USER_HOME/init.d" "$GRADLE_USER_HOME/gradle.properties"
+      - name: Library tests on the iOS simulator
+        run: |
+          JAVA_HOME="$(/usr/libexec/java_home -v 25)"
+          export JAVA_HOME
+          ./gradlew :phosphor-compose:iosSimulatorArm64Test --console=plain --no-daemon
+      - name: iOS showcase build
+        # The Xcode build phase runs Gradle; unsigned, Apple-silicon simulator only (no iosX64 target).
+        run: |
+          JAVA_HOME="$(/usr/libexec/java_home -v 25)"
+          export JAVA_HOME
+          xcodebuild -project showcase/ios/iosApp.xcodeproj -scheme iosApp -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/dd" \
+            ARCHS=arm64 CODE_SIGNING_ALLOWED=NO build
+      - name: Clean workspace
+        if: always()
+        run: git clean -ffdxq
