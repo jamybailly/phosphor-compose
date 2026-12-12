@@ -1,0 +1,6 @@
+# Every change needs the maintainer's review; CI, release and build files above all.
+* @jamybailly
+/.github/ @jamybailly
+/scripts/ @jamybailly
+/gradle/ @jamybailly
+*.gradle.kts @jamybailly

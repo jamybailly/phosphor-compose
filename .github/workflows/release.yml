@@ -1,0 +1,62 @@
+# Publishes the library to Maven Central when a version tag (vX.Y.Z) is pushed. Runs on the Mac mini: the iOS artefacts
+# need Xcode. The deployment is uploaded but not released: a human presses "Publish" on central.sonatype.com.
+name: release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write # the GitHub release only
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+env:
+  GRADLE_USER_HOME: ${{ github.workspace }}/../.gradle-home
+
+jobs:
+  maven-central:
+    runs-on: [self-hosted, macOS, ARM64, macmini]
+    # Secrets live in this environment, which only accepts v* tags (see PUBLISHING.md).
+    environment: maven-central
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Tag matches VERSION_NAME
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          version=$(sed -n 's/^VERSION_NAME=//p' gradle.properties)
+          if [ "$TAG" != "v$version" ]; then
+            echo "::error::tag $TAG does not match VERSION_NAME=$version"
+            exit 1
+          fi
+      - name: Reset Gradle home config
+        run: rm -rf "$GRADLE_USER_HOME/init.d" "$GRADLE_USER_HOME/gradle.properties"
+      - name: Build and test
+        run: |
+          JAVA_HOME="$(/usr/libexec/java_home -v 25)"
+          export JAVA_HOME
+          ./gradlew build --console=plain --no-daemon
+      - name: Upload to Maven Central
+        env:
+          ORG_GRADLE_PROJECT_mavenCentralUsername: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
+          ORG_GRADLE_PROJECT_mavenCentralPassword: ${{ secrets.MAVEN_CENTRAL_PASSWORD }}
+          ORG_GRADLE_PROJECT_signingInMemoryKey: ${{ secrets.SIGNING_KEY }}
+          ORG_GRADLE_PROJECT_signingInMemoryKeyPassword: ${{ secrets.SIGNING_KEY_PASSWORD }}
+        run: |
+          JAVA_HOME="$(/usr/libexec/java_home -v 25)"
+          export JAVA_HOME
+          ./gradlew :phosphor-compose:publishToMavenCentral --console=plain --no-daemon --no-configuration-cache
+      - name: GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --title "$TAG" --generate-notes --verify-tag
+      - name: Clean workspace
+        if: always()
+        run: git clean -ffdxq
