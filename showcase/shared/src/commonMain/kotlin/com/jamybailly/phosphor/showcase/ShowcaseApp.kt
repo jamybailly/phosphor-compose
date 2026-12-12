@@ -25,9 +25,9 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
+import androidx.compose.material3.rememberSliderState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -44,7 +44,8 @@ fun ShowcaseApp(modifier: Modifier = Modifier) {
         Surface(modifier.fillMaxSize()) {
             var query by rememberSaveable { mutableStateOf("") }
             var weight by rememberSaveable { mutableStateOf(Weight.Regular) }
-            var size by remember { mutableFloatStateOf(32f) }
+            val sizeSlider = rememberSliderState(32f, 0, 16f..64f)
+            val size = sizeSlider.value
             val icons = remember(query) { catalog.filter { it.name.contains(query.trim(), ignoreCase = true) } }
             Column(Modifier.fillMaxSize().safeDrawingPadding().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Text("Phosphor · ${icons.size} icons", style = MaterialTheme.typography.titleLarge)
@@ -62,7 +63,7 @@ fun ShowcaseApp(modifier: Modifier = Modifier) {
                 }
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text("Size ${size.toInt()} dp", style = MaterialTheme.typography.labelLarge)
-                    Slider(value = size, onValueChange = { size = it }, valueRange = 16f..64f, modifier = Modifier.padding(start = 12.dp))
+                    Slider(state = sizeSlider, onValueChange = { sizeSlider.value = it }, modifier = Modifier.padding(start = 12.dp))
                 }
                 LazyVerticalGrid(columns = GridCells.Adaptive(minSize = (size + 64).dp), modifier = Modifier.fillMaxSize()) {
                     items(icons, key = { it.name }) { icon ->
