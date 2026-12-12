@@ -1,0 +1,15 @@
+# Weekly update PRs for the pinned GitHub Actions and the Gradle version catalog. Phosphor itself is watched by the
+# phosphor-version workflow.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+  - package-ecosystem: gradle
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      kotlin-compose:
+        patterns: ['org.jetbrains.kotlin*', 'org.jetbrains.compose*', 'com.android.tools.build*']

@@ -39,7 +39,7 @@ kotlin {
 tasks.withType<Test>().configureEach { useJUnitPlatform() }
 
 // Maven Central (Central Portal). Coordinates: GROUP and VERSION_NAME in gradle.properties, POM_ARTIFACT_ID in this module's. Signing and credentials come from environment variables in CI only
-// (ORG_GRADLE_PROJECT_mavenCentralUsername/Password, ORG_GRADLE_PROJECT_signingInMemoryKey/Id/Password); see PUBLISHING.md.
+// (ORG_GRADLE_PROJECT_mavenCentralUsername/Password, ORG_GRADLE_PROJECT_signingInMemoryKey/KeyPassword); see PUBLISHING.md.
 mavenPublishing {
     publishToMavenCentral(automaticRelease = false)
     if (providers.gradleProperty("signingInMemoryKey").isPresent) signAllPublications()
