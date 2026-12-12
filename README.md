@@ -44,3 +44,6 @@ implementation("com.jamybailly:phosphor-compose")
 ## Licence
 
 MIT, see [LICENSE](LICENSE). It covers both this code and the Phosphor icon designs.
+
+The Xcode project in `showcase/ios` is adapted from the Compose Multiplatform iOS template by JetBrains, under the
+[Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0). It is not part of the published library.
