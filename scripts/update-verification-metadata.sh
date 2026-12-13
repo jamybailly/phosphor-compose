@@ -12,5 +12,5 @@ fi
 rm -f gradle/verification-metadata.xml
 ./gradlew --write-verification-metadata sha256 --init-script scripts/all-desktop-os.init.gradle.kts \
   --no-configuration-cache --console=plain \
-  build :phosphor-compose:publishToMavenLocal :showcase:desktop:resolveAllDesktopOs
+  build :phosphor-compose:publishToMavenLocal :showcase:desktop:resolveAllDesktopOs :phosphor-compose:resolveAllNativeHosts
 echo "Done: review git diff gradle/verification-metadata.xml"

@@ -1,4 +1,4 @@
-// Init script for scripts/update-verification-metadata.sh: also resolves the Compose desktop and Skiko artefacts of every
+// Init script for scripts/update-verification-metadata.sh: also resolves the Compose desktop, Skiko and Kotlin/Native artefacts of every
 // desktop OS, so the checksums cover the Linux CI runner and Windows, not only the Mac that generates them.
 allprojects {
     if (path != ":showcase:desktop") return@allprojects
@@ -21,6 +21,28 @@ allprojects {
                 }
             // One detached configuration per artefact: together, Gradle would keep only the highest Skiko version.
             all.forEach { configurations.detachedConfiguration(it).resolve() }
+        }
+    }
+}
+
+// The Kotlin/Native compiler is downloaded on every host, iOS targets or not: record each host's archive.
+allprojects {
+    if (path != ":phosphor-compose") return@allprojects
+    tasks.register("resolveAllNativeHosts") {
+        doLast {
+            val kotlin =
+                rootProject
+                    .file("gradle/libs.versions.toml")
+                    .readLines()
+                    .first { it.startsWith("kotlin = ") }
+                    .substringAfter('"')
+                    .substringBefore('"')
+            val hosts = mapOf("linux-x86_64" to "tar.gz", "macos-aarch64" to "tar.gz", "windows-x86_64" to "zip")
+            hosts.forEach { (host, ext) ->
+                configurations
+                    .detachedConfiguration(project.dependencies.create("org.jetbrains.kotlin:kotlin-native-prebuilt:$kotlin:$host@$ext"))
+                    .resolve()
+            }
         }
     }
 }
