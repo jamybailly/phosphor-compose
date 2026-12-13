@@ -27,13 +27,11 @@ Each weight is an object (`PhosphorIcons.Thin`, `Light`, `Regular`, `Bold`, `Fil
 property on it, in the package of its weight (`com.jamybailly.phosphor.regular.Star`). Icons are built on first use and
 cached; an app that ships with code shrinking keeps only the icons it references.
 
-The library is not on Maven Central yet. Until then, use it from a clone with a composite build:
+The library is on Maven Central. In the module that uses it (`mavenCentral()` must be among the repositories):
 
 ```kotlin
-// settings.gradle.kts of the app
-includeBuild("../phosphor-compose")
-// module build file
-implementation("com.jamybailly:phosphor-compose")
+// build.gradle.kts, in commonMain dependencies or a single-platform module
+implementation("com.jamybailly:phosphor-compose:0.1.0")
 ```
 
 ## Showcase
