@@ -2,7 +2,7 @@
 
 Only `:phosphor-compose` is published (`com.jamybailly:phosphor-compose`). `:generator` and `:showcase:*` have no publish
 plugin. Publication uses the [vanniktech maven-publish plugin](https://vanniktech.github.io/gradle-maven-publish-plugin/)
-towards the Central Portal. The `release` workflow uploads and signs a version when a `vX.Y.Z` tag is pushed; the
+towards the Central Portal. The `release` workflow uploads and signs a version when an `X.Y.Z` tag (no leading `v`) is pushed; the
 deployment is **not** released automatically: a human checks it and presses "Publish" on https://central.sonatype.com.
 
 ## One-time setup (maintainer)
@@ -36,13 +36,13 @@ with the key backup (password manager), off this machine.
 
 ### 4. GitHub environment and secrets
 
-The secrets live in an environment that only `v*` tags can use, so no branch or pull request can read them:
+The secrets live in an environment that only `X.Y.Z` tags can use, so no branch or pull request can read them:
 
 ```sh
 gh api -X PUT repos/jamybailly/phosphor-compose/environments/maven-central \
   -F "deployment_branch_policy[protected_branches]=false" -F "deployment_branch_policy[custom_branch_policies]=true"
 gh api -X POST repos/jamybailly/phosphor-compose/environments/maven-central/deployment-branch-policies \
-  -f name='v*' -f type=tag
+  -f name='[0-9]*.[0-9]*.[0-9]*' -f type=tag
 gh secret set MAVEN_CENTRAL_USERNAME --env maven-central --repo jamybailly/phosphor-compose
 gh secret set MAVEN_CENTRAL_PASSWORD --env maven-central --repo jamybailly/phosphor-compose
 gpg --armor --export-secret-keys "$KEY" | gh secret set SIGNING_KEY --env maven-central --repo jamybailly/phosphor-compose
@@ -66,7 +66,7 @@ collaborators": **Require approval for all outside collaborators**. Self-hosted 
 
    ```sh
    git checkout main && git pull
-   git tag -s v0.1.0 -m "v0.1.0" && git push origin v0.1.0
+   git tag -s 0.1.0 -m "0.1.0" && git push origin 0.1.0
    ```
 3. The `release` workflow runs on the Mac mini: it checks the tag matches `VERSION_NAME`, builds and tests, uploads
    the signed artefacts, and creates the GitHub release.
