@@ -1,4 +1,4 @@
-// Init script for scripts/update-verification-metadata.sh: also resolves the Compose desktop, Skiko and Kotlin/Native artefacts of every
+// Init script for scripts/update-verification-metadata.sh: also resolves the Compose desktop, Skiko, Kotlin/Native and aapt2 artefacts of every
 // desktop OS, so the checksums cover the Linux CI runner and Windows, not only the Mac that generates them.
 allprojects {
     if (path != ":showcase:desktop") return@allprojects
@@ -41,6 +41,21 @@ allprojects {
             hosts.forEach { (host, ext) ->
                 configurations
                     .detachedConfiguration(project.dependencies.create("org.jetbrains.kotlin:kotlin-native-prebuilt:$kotlin:$host@$ext"))
+                    .resolve()
+            }
+        }
+    }
+}
+
+// AGP downloads aapt2 for the host OS only; the script passes the version it found in the first pass.
+allprojects {
+    if (path != ":showcase:android") return@allprojects
+    tasks.register("resolveAllAapt2") {
+        val version = providers.gradleProperty("aapt2Version")
+        doLast {
+            listOf("linux", "windows", "osx").forEach {
+                configurations
+                    .detachedConfiguration(project.dependencies.create("com.android.tools.build:aapt2:${version.get()}:$it"))
                     .resolve()
             }
         }
