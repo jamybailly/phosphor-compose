@@ -18,6 +18,9 @@ Used by DashyCurve (`jamybailly/DashyCurve`); private until its first Maven Cent
 
 ## Rules
 - Never edit `phosphor-compose/src/commonMain/kotlin/generated/`: change the generator and regenerate.
+- Dependencies are verified against SHA-256 checksums in `gradle/verification-metadata.xml`. After adding or bumping a
+  dependency (Dependabot PRs included), run `scripts/update-verification-metadata.sh` on a Mac and review the diff: a
+  build with an unknown or changed artefact fails.
 - Only `:phosphor-compose` is published. `:generator` and `:showcase:*` never get the publish plugin.
 - Keep the README's "not affiliated with Phosphor Icons" line and both copyright lines in `LICENSE`.
 - Code, comments, docs and commit messages in English. Conventional Commits, subject ≤ 72 chars.

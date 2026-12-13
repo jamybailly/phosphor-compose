@@ -1,0 +1,26 @@
+// Init script for scripts/update-verification-metadata.sh: also resolves the Compose desktop and Skiko artefacts of every
+// desktop OS, so the checksums cover the Linux CI runner and Windows, not only the Mac that generates them.
+allprojects {
+    if (path != ":showcase:desktop") return@allprojects
+    tasks.register("resolveAllDesktopOs") {
+        doLast {
+            val used =
+                configurations
+                    .getByName("runtimeClasspath")
+                    .incoming.resolutionResult.allComponents
+                    .mapNotNull { it.moduleVersion }
+            // Every version in the graph, for each OS: the desktop modules and Skiko runtimes can differ in version.
+            val compose = used.filter { it.group == "org.jetbrains.compose.desktop" && it.name.startsWith("desktop-jvm-") }.map { it.version }.toSet()
+            val skiko = used.filter { it.group == "org.jetbrains.skiko" && it.name.startsWith("skiko-awt-runtime-") }.map { it.version }.toSet()
+            check(compose.isNotEmpty() && skiko.isNotEmpty()) { "no Compose desktop or Skiko runtime in :showcase:desktop" }
+            val oses = listOf("linux-x64", "linux-arm64", "windows-x64", "windows-arm64", "macos-x64", "macos-arm64")
+            val all =
+                oses.flatMap { os ->
+                    compose.map { project.dependencies.create("org.jetbrains.compose.desktop:desktop-jvm-$os:$it") } +
+                        skiko.map { project.dependencies.create("org.jetbrains.skiko:skiko-awt-runtime-$os:$it") }
+                }
+            // One detached configuration per artefact: together, Gradle would keep only the highest Skiko version.
+            all.forEach { configurations.detachedConfiguration(it).resolve() }
+        }
+    }
+}

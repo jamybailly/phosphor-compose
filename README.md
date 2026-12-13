@@ -59,6 +59,7 @@ icon to copy the code that uses it, such as `PhosphorIcons.Regular.Star`; your I
 - `generator/`: turns the Phosphor SVGs into Kotlin. Update with `scripts/update-icons.sh <phosphor-version>`.
 - `showcase/`: desktop, Android and iOS app to browse the icons (`shared` Compose UI, `ios` Xcode host). Not published.
 - [PUBLISHING.md](PUBLISHING.md): how a release reaches Maven Central.
+- `gradle/verification-metadata.xml`: SHA-256 of every dependency; refresh with `scripts/update-verification-metadata.sh`.
 
 ## Licence
 
